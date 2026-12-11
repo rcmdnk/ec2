@@ -1840,13 +1840,13 @@ _generate_read_args() {
 _read_args() {
   __positional=()
   while [[ \$# -gt 0 ]]; do
-    if [ \$1 = "--" ]; then
+    if [ "\$1" = "--" ]; then
       shift
       __positional+=("\$@")
       break
     fi
     local opt="\${1//_/-}"
-    case \$opt in
+    case "\$opt" in
       --setup)
         __setup_after_ami=1
         shift

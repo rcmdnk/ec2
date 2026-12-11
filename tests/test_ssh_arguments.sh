@@ -78,6 +78,17 @@ _read_args mosh --ssh-option -J --ssh-option 'jump host' \
 [[ ${#__rsync_option[@]} == 3 ]]
 [[ ${__rsync_option[2]} == --delete ]]
 
+# A positional argument containing spaces or shell syntax must be kept as one
+# word without the parser printing test errors.
+parser_errors=$(_read_args ssh -i i-0123456789abcdef0 'ssh-add -l; ls' 2>&1)
+[[ -z $parser_errors ]]
+_read_args ssh -i i-0123456789abcdef0 'ssh-add -l; ls' '' '*'
+[[ ${#__positional[@]} == 4 ]]
+[[ ${__positional[0]} == ssh ]]
+[[ ${__positional[1]} == 'ssh-add -l; ls' ]]
+[[ -z ${__positional[2]} ]]
+[[ ${__positional[3]} == '*' ]]
+
 __ssh_user=tester
 __execute_command=''
 _instance_check() {
